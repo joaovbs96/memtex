@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2025-2026 João Vítor Silva
+#pragma once
+// The memtex version, from the CMake project version (generated at configure time).
+
+#define MEMTEX_VERSION_MAJOR @memtex_VERSION_MAJOR@
+#define MEMTEX_VERSION_MINOR @memtex_VERSION_MINOR@
+#define MEMTEX_VERSION_PATCH @memtex_VERSION_PATCH@
+#define MEMTEX_VERSION_STRING "@memtex_VERSION@"

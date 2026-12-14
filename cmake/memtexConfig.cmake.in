@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2025-2026 João Vítor Silva
+@PACKAGE_INIT@
+
+# Targets: memtex::memtex (core), memtex::arMemtex (Ar resolver, also the
+# memtex::usd::Asset type), memtex::memtexUsd (stage export,
+# memtex/usd/export.h) and memtex::memtexMaterialX (MaterialXRender image
+# loader), as built. The Hio plugin is installed for USD to load; nothing
+# links it.
+#
+# MEMTEX_PLUGIN_DIR: the directory to add to PXR_PLUGINPATH_NAME (or to pass
+# to PlugRegistry::RegisterPlugins before the first ArGetResolver() call).
+
+include(CMakeFindDependencyMacro)
+find_dependency(TBB CONFIG)
+find_dependency(OpenImageIO CONFIG)
+if(@MEMTEX_BUILD_USD@)
+    # OpenUSD's imaging targets name OpenGL::GL, and Vulkan::Vulkan when it
+    # was built with Vulkan: those imported targets must exist before pxr is
+    # found.
+    find_package(OpenGL QUIET)
+    find_package(Vulkan QUIET OPTIONAL_COMPONENTS shaderc_combined)
+    find_dependency(pxr CONFIG)
+endif()
+if(@MEMTEX_BUILD_MATERIALX@)
+    find_dependency(MaterialX CONFIG)
+endif()
+
+include(${CMAKE_CURRENT_LIST_DIR}/memtexTargets.cmake)
+
+set_and_check(MEMTEX_LIBRARY_DIR "@PACKAGE_CMAKE_INSTALL_LIBDIR@")
+set(MEMTEX_PLUGIN_DIR "${MEMTEX_LIBRARY_DIR}/usd")
+check_required_components(memtex)

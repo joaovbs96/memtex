@@ -1,0 +1,19 @@
+{
+    "Plugins": [
+        {
+            "Info": {
+                "Types": {
+                    "ArMemtexResolver": {
+                        "bases": ["ArResolver"],
+                        "uriSchemes": ["memtex"]
+                    }
+                }
+            },
+            "LibraryPath": "@LIBRARY_PATH@",
+            "Name": "arMemtex",
+            "ResourcePath": "resources",
+            "Root": "..",
+            "Type": "library"
+        }
+    ]
+}

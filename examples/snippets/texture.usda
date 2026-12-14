@@ -1,0 +1,19 @@
+#usda 1.0
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2025-2026 João Vítor Silva
+(
+    doc = "A UsdUVTexture reading a memtex texture. Shown in docs/hydra-storm.md."
+)
+
+def Scope "Material"
+{
+# [doc]
+def Shader "Tex"
+{
+    uniform token info:id = "UsdUVTexture"
+    asset inputs:file = @memtex:/cam0.png@
+    token inputs:sourceColorSpace = "auto"
+    float3 outputs:rgb
+}
+# [/doc]
+}
